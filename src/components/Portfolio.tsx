@@ -16,29 +16,23 @@ export default function Portfolio() {
       {/* Top Transition Bar: Giant "projects" + Clean Metadata Pill */}
       <div className="relative w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="relative pb-6 border-b border-zinc-100">
-          {/* Giant Lime "projects" Typography with In & Out Scroll Animation */}
+          {/* Giant Lime "projects" Typography with Snappy Entrance */}
           <div className="relative z-0 select-none">
             <motion.span
-              variants={{
-                hidden: { opacity: 0, x: -40, scale: 0.95, transition: { duration: 0.4, ease: 'easeIn' } },
-                visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
               className="text-[14vw] sm:text-[13vw] md:text-[11vw] lg:text-[10vw] font-black text-[#ffe600] tracking-tighter leading-none block -translate-x-1"
               style={{ letterSpacing: '-0.06em' }}
             >
               projects
             </motion.span>
             <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 15, transition: { duration: 0.3, ease: 'easeIn' } },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.15 } },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
               className="flex items-center gap-3 mt-2 sm:mt-3"
             >
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-black">
@@ -52,26 +46,19 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* 3-Column Horizontal Project Gallery Cards with In & Out Staggered Scroll */}
+        {/* 3-Column Horizontal Project Gallery Cards with Snappy In Animation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 sm:mt-16">
           {projectsData.map((project, index) => (
             <motion.div
               key={project.id}
-              variants={{
-                hidden: { opacity: 0, y: 40, transition: { duration: 0.35, ease: 'easeIn' } },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.7,
-                    delay: index * 0.12,
-                    ease: [0.16, 1, 0.3, 1],
-                  },
-                },
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.08,
+                ease: [0.21, 0.47, 0.32, 0.98],
               }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
               className="flex flex-col"
             >
               <Link

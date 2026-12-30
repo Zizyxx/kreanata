@@ -72,13 +72,10 @@ export default function Navbar() {
           className="flex items-center gap-2.5 group"
         >
           <img
-            src="https://res.cloudinary.com/xidvgvul/image/upload/v1794044011/Kreanata_Logo_Trial.png"
-            alt="Kreanata Logo"
-            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            src="https://res.cloudinary.com/xidvgvul/image/upload/w_480,c_limit,f_auto,q_auto/v1798642616/Kreanata_Lockup_Black_Transparent.png"
+            alt="Kreanata"
+            className="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="font-bold text-lg tracking-tight text-black">
-            Kreanata
-          </span>
         </motion.a>
 
         {/* Center: Desktop Navigation Links with Staggered Entrance */}

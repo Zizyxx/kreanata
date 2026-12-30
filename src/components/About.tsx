@@ -64,7 +64,7 @@ function Interactive3DLogo() {
       >
         {/* 3D Elevated Logo Image */}
         <motion.img
-          src="https://res.cloudinary.com/xidvgvul/image/upload/v1794044011/Kreanata_Logo_Trial.png"
+          src="https://res.cloudinary.com/xidvgvul/image/upload/w_1000,c_limit,f_auto,q_auto/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png"
           alt="Kreanata Logo"
           style={{
             transform: 'translateZ(40px)',

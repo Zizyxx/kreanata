@@ -117,13 +117,12 @@ export default function Footer() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.2 }}
           >
-            <div className="flex items-center gap-2.5 mb-3">
+            <div className="mb-3">
               <img
-                src="https://res.cloudinary.com/xidvgvul/image/upload/v1794044011/Kreanata_Logo_Trial.png"
-                alt="Kreanata Logo"
+                src="https://res.cloudinary.com/xidvgvul/image/upload/w_480,c_limit,f_auto,q_auto/v1798642616/Kreanata_Lockup_Black_Transparent.png"
+                alt="Kreanata"
                 className="h-7 w-auto object-contain"
               />
-              <span className="font-bold text-black text-base">Kreanata Studio.</span>
             </div>
             <p className="leading-relaxed text-zinc-500">
               {t.studioDesc}

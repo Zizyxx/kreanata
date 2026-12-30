@@ -104,15 +104,17 @@ export default function ProjectClientView({ category }: Props) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
           {/* Left: Logo & Breadcrumbs */}
           <div className="flex items-center gap-3 sm:gap-6">
-            <Link href="/" onClick={closeTheater} className="flex items-center gap-2.5 group">
+            <Link href="/" onClick={closeTheater} className="flex items-center group">
               <img
-                src="https://res.cloudinary.com/xidvgvul/image/upload/v1794044011/Kreanata_Logo_Trial.png"
-                alt="Kreanata Logo"
-                className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                src="https://res.cloudinary.com/xidvgvul/image/upload/w_128,c_limit,f_auto,q_auto/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png"
+                alt="Kreanata"
+                className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-105 sm:hidden"
               />
-              <span className="font-bold text-lg tracking-tight text-black hidden sm:inline">
-                Kreanata
-              </span>
+              <img
+                src="https://res.cloudinary.com/xidvgvul/image/upload/w_480,c_limit,f_auto,q_auto/v1798642616/Kreanata_Lockup_Black_Transparent.png"
+                alt="Kreanata"
+                className="hidden sm:block h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </Link>
 
             <span className="text-zinc-300 hidden sm:inline">/</span>

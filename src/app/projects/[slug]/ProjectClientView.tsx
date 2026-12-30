@@ -3,10 +3,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, MessageCircle, X, MapPin, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { MessageCircle, X, MapPin, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { type PortfolioCategory, type PortfolioProject, portfolioCategories } from '@/lib/portfolioData';
 import { getPreviewImageUrl, getFullResImageUrl } from '@/lib/imageOptimization';
+import {
+  BorderSweepButton,
+  KineticArrow,
+  KineticText,
+  MagneticFillButton,
+  SegmentedLanguageToggle,
+} from '@/components/InteractiveButtons';
 
 interface Props {
   category: PortfolioCategory;
@@ -133,47 +140,38 @@ export default function ProjectClientView({ category }: Props) {
           {/* Right: Actions */}
           <div className="flex items-center gap-2 sm:gap-4">
             {/* Language Switcher */}
-            <div className="flex items-center bg-zinc-100 p-0.5 sm:p-1 rounded-full text-[11px] sm:text-xs font-semibold">
-              <button
-                onClick={() => setLanguage('EN')}
-                className={`px-2 sm:px-2.5 py-1 rounded-full transition-all cursor-pointer ${
-                  language === 'EN' ? 'bg-black text-[#ffe600] shadow-sm' : 'text-zinc-500 hover:text-black'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setLanguage('ID')}
-                className={`px-2 sm:px-2.5 py-1 rounded-full transition-all cursor-pointer ${
-                  language === 'ID' ? 'bg-black text-[#ffe600] shadow-sm' : 'text-zinc-500 hover:text-black'
-                }`}
-              >
-                ID
-              </button>
-            </div>
+            <SegmentedLanguageToggle
+              language={language}
+              setLanguage={setLanguage}
+              layoutId="project-lang-toggle"
+              size="sm"
+            />
 
             {/* Back to Home Button */}
-            <Link
+            <BorderSweepButton
+              variant="light"
+              asLink
               href="/#projects"
               onClick={closeTheater}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold border border-zinc-200 hover:border-black rounded-full p-2 sm:px-4 sm:py-2 text-black transition-colors"
+              leftArrow="left"
               title={language === 'EN' ? 'Back to Home' : 'Kembali'}
+              className="text-xs sm:text-sm p-2 sm:px-4 sm:py-2"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden md:inline">{language === 'EN' ? 'Back' : 'Kembali'}</span>
-            </Link>
+            </BorderSweepButton>
 
             {/* CTA Button */}
-            <a
+            <MagneticFillButton
+              variant="dark"
               href="https://wa.me/62895371127622?text=Halo%20Kreanata,%20saya%20tertarik%20dengan%20layanan%20portofolio%20ini"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-black text-white hover:bg-[#ffe600] hover:text-black rounded-full px-3.5 sm:px-5 py-2 text-xs font-semibold tracking-tight transition-colors"
+              leftIcon={<MessageCircle className="w-3.5 h-3.5" />}
               title={language === 'EN' ? 'Start Project' : 'Mulai Proyek'}
+              className="px-3.5 sm:px-5 py-2 text-xs"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{language === 'EN' ? 'Start Project' : 'Mulai Proyek'}</span>
-            </a>
+            </MagneticFillButton>
           </div>
         </div>
       </header>
@@ -251,36 +249,43 @@ export default function ProjectClientView({ category }: Props) {
           {/* 2 Kategori Khusus Fotografi: Photoshoot & Dokumentasi (Responsive Segmented Control) */}
           {isPhoto ? (
             <div className="w-full md:w-auto p-1 bg-zinc-100 rounded-2xl md:rounded-full border border-zinc-200/90 shadow-xs flex items-center">
-              <button
-                onClick={() => setPhotoFilter('photoshoot')}
-                className={`flex-1 md:flex-initial px-3 sm:px-6 py-2.5 md:py-2 rounded-xl md:rounded-full text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer whitespace-nowrap ${
-                  photoFilter === 'photoshoot'
-                    ? 'bg-black text-[#ffe600] shadow-sm'
-                    : 'text-zinc-600 hover:text-black hover:bg-zinc-200/60'
-                }`}
-              >
-                Photoshoot
-              </button>
-              <button
-                onClick={() => setPhotoFilter('dokumentasi')}
-                className={`flex-1 md:flex-initial px-3 sm:px-6 py-2.5 md:py-2 rounded-xl md:rounded-full text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer whitespace-nowrap ${
-                  photoFilter === 'dokumentasi'
-                    ? 'bg-black text-[#ffe600] shadow-sm'
-                    : 'text-zinc-600 hover:text-black hover:bg-zinc-200/60'
-                }`}
-              >
-                {language === 'EN' ? 'Documentation' : 'Dokumentasi'}
-              </button>
-              <button
-                onClick={() => setPhotoFilter('all')}
-                className={`flex-1 md:flex-initial px-3 sm:px-5 py-2.5 md:py-2 rounded-xl md:rounded-full text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer whitespace-nowrap ${
-                  photoFilter === 'all'
-                    ? 'bg-black text-[#ffe600] shadow-sm'
-                    : 'text-zinc-600 hover:text-black hover:bg-zinc-200/60'
-                }`}
-              >
-                {language === 'EN' ? 'All' : 'Semua'}
-              </button>
+              {(
+                [
+                  { value: 'photoshoot', label: 'Photoshoot', pad: 'px-3 sm:px-6' },
+                  {
+                    value: 'dokumentasi',
+                    label: language === 'EN' ? 'Documentation' : 'Dokumentasi',
+                    pad: 'px-3 sm:px-6',
+                  },
+                  {
+                    value: 'all',
+                    label: language === 'EN' ? 'All' : 'Semua',
+                    pad: 'px-3 sm:px-5',
+                  },
+                ] as const
+              ).map((tab) => {
+                const isActive = photoFilter === tab.value;
+                return (
+                  <motion.button
+                    key={tab.value}
+                    type="button"
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setPhotoFilter(tab.value)}
+                    className={`relative flex-1 md:flex-initial ${tab.pad} py-2.5 md:py-2 rounded-xl md:rounded-full text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-center transition-colors cursor-pointer whitespace-nowrap ${
+                      isActive ? 'text-[#ffe600]' : 'text-zinc-600 hover:text-black'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="photo-filter-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-xl md:rounded-full bg-black shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </motion.button>
+                );
+              })}
             </div>
           ) : (
             <div className="text-xs text-zinc-400 font-medium hidden sm:block">
@@ -307,14 +312,22 @@ export default function ProjectClientView({ category }: Props) {
               <div className="bg-zinc-950 text-white rounded-3xl p-4 sm:p-7 shadow-2xl border border-zinc-800">
                 {/* Top Action: Close Button (Kreanata Yellow for high visibility) */}
                 <div className="flex items-center justify-end pb-3 mb-3 border-b border-zinc-800/80">
-                  <button
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
                     onClick={closeTheater}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#ffe600] text-black hover:bg-white transition-all duration-200 px-4 py-1.5 rounded-full shadow-md hover:scale-105 cursor-pointer"
+                    className="group relative isolate overflow-hidden inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#ffe600] text-black transition-colors duration-200 px-4 py-1.5 rounded-full shadow-md cursor-pointer"
                     aria-label={language === 'EN' ? 'Close' : 'Tutup'}
                   >
-                    <span>{language === 'EN' ? 'Close' : 'Tutup'}</span>
-                    <X className="w-4 h-4 stroke-[2.5]" />
-                  </button>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 bottom-0 -z-10 h-14 w-[140%] -translate-x-1/2 translate-y-[105%] rounded-[100%] bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-[15%] group-hover:scale-150"
+                    />
+                    <KineticText className="relative z-10">
+                      {language === 'EN' ? 'Close' : 'Tutup'}
+                    </KineticText>
+                    <X className="w-4 h-4 stroke-[2.5] relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-90" />
+                  </motion.button>
                 </div>
 
                 {/* Grand 16:9 Screen */}
@@ -340,16 +353,18 @@ export default function ProjectClientView({ category }: Props) {
                     </p>
                   </div>
 
-                  <a
+                  <MagneticFillButton
+                    variant="yellow"
                     href={`https://wa.me/62895371127622?text=Halo%20Kreanata,%20saya%20tertarik%20dengan%20produksi%20video%20seperti%20${encodeURIComponent(activeTheaterVideo.title[language])}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#ffe600] text-black hover:bg-white transition-colors rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md self-start sm:self-center shrink-0 cursor-pointer"
+                    leftIcon={<MessageCircle className="w-4 h-4 text-black" />}
+                    rightArrow="up-right"
+                    wrapperClassName="self-start sm:self-center shrink-0"
+                    className="px-5 py-2.5 text-xs sm:text-sm font-bold"
                   >
-                    <MessageCircle className="w-4 h-4 text-black" />
-                    <span>{language === 'EN' ? 'Discuss Similar Video' : 'Konsultasi Video Serupa'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-black" />
-                  </a>
+                    {language === 'EN' ? 'Discuss Similar Video' : 'Konsultasi Video Serupa'}
+                  </MagneticFillButton>
                 </div>
               </div>
             </motion.div>
@@ -377,7 +392,7 @@ export default function ProjectClientView({ category }: Props) {
                 {/* Minimalist Hover Accent */}
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 pointer-events-none">
                   <span className="w-10 h-10 rounded-full bg-[#ffe600] text-black flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300">
-                    <ArrowUpRight className="w-5 h-5 text-black stroke-[2.5]" />
+                    <KineticArrow direction="up-right" className="w-5 h-5 text-black stroke-[2.5]" />
                   </span>
                 </div>
               </div>
@@ -470,7 +485,7 @@ export default function ProjectClientView({ category }: Props) {
                       <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6">
                         <span className="inline-flex items-center gap-2 text-xs font-bold text-black bg-[#ffe600] px-5 py-2.5 rounded-full shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                           <span>{language === 'EN' ? 'Visit Website' : 'Kunjungi Website'}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-black" />
+                          <KineticArrow direction="up-right" className="w-3.5 h-3.5 text-black" />
                         </span>
                       </div>
                     </div>
@@ -481,8 +496,8 @@ export default function ProjectClientView({ category }: Props) {
                         <h3 className="text-xl sm:text-2xl font-bold text-black group-hover:text-zinc-600 transition-colors leading-snug">
                           {project.title[language]}
                         </h3>
-                        <span className="w-7 h-7 rounded-full bg-zinc-100 flex items-center justify-center shrink-0 group-hover:bg-[#ffe600] transition-colors">
-                          <ArrowUpRight className="w-3.5 h-3.5 text-black" />
+                        <span className="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center shrink-0 group-hover:bg-[#ffe600] group-hover:scale-110 transition-all duration-300">
+                          <KineticArrow direction="up-right" className="w-3.5 h-3.5 text-black" />
                         </span>
                       </div>
 
@@ -521,8 +536,8 @@ export default function ProjectClientView({ category }: Props) {
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                     <span>PILAR {other.number}</span>
-                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center group-hover:bg-[#ffe600] transition-colors">
-                      <ArrowUpRight className="w-3.5 h-3.5 text-black" />
+                    <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center group-hover:bg-[#ffe600] group-hover:scale-110 transition-all duration-300">
+                      <KineticArrow direction="up-right" className="w-3.5 h-3.5 text-black" />
                     </span>
                   </div>
                   <h4 className="text-xl font-bold text-black mt-4 group-hover:text-zinc-700 transition-colors">
@@ -558,23 +573,27 @@ export default function ProjectClientView({ category }: Props) {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
+              <MagneticFillButton
+                variant="yellow"
                 href={`https://wa.me/62895371127622?text=Halo%20Kreanata,%20saya%20tertarik%20untuk%20diskusi%20proyek%20${category.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#ffe600] text-black hover:bg-white transition-colors rounded-full px-7 py-3.5 text-sm font-bold shadow-md cursor-pointer"
+                leftIcon={<MessageCircle className="w-4 h-4 text-black" />}
+                rightArrow="up-right"
+                className="px-7 py-3.5 text-sm font-bold"
               >
-                <MessageCircle className="w-4 h-4 text-black" />
                 {language === 'EN' ? 'Discuss on WhatsApp' : 'Konsultasi via WhatsApp'}
-              </a>
+              </MagneticFillButton>
 
-              <Link
+              <BorderSweepButton
+                variant="dark"
+                asLink
                 href="/#contact"
                 onClick={closeTheater}
-                className="inline-flex items-center gap-2 border border-zinc-700 hover:border-white rounded-full px-6 py-3.5 text-sm font-semibold text-white transition-colors"
+                className="px-6 py-3.5 text-sm"
               >
                 {language === 'EN' ? 'All Contact Options' : 'Opsi Kontak Lainnya'}
-              </Link>
+              </BorderSweepButton>
             </div>
           </div>
         </section>
@@ -593,42 +612,54 @@ export default function ProjectClientView({ category }: Props) {
               className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/95 backdrop-blur-md"
             >
               {/* Close Button */}
-              <button
+              <motion.button
+                type="button"
+                whileHover={{ rotate: 90, scale: 1.08 }}
+                whileTap={{ scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 22 }}
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2.5 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors cursor-pointer z-50"
+                className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2.5 sm:p-3 rounded-full bg-white/10 hover:bg-[#ffe600] hover:text-black text-white backdrop-blur-md transition-colors cursor-pointer z-50"
                 aria-label="Close"
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
+              </motion.button>
 
               {/* Prev / Next Navigation Controls */}
               {displayedProjects.length > 1 && (
                 <>
-                  <button
+                  <motion.button
+                    type="button"
+                    whileHover={{ x: -4, scale: 1.08 }}
+                    whileTap={{ scale: 0.88 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 22 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       const currIdx = displayedProjects.findIndex((p) => p.id === selectedProject.id);
                       const prevIdx = (currIdx - 1 + displayedProjects.length) % displayedProjects.length;
                       setSelectedProject(displayedProjects[prevIdx]);
                     }}
-                    className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/10 hover:bg-[#ffe600] hover:text-black text-white backdrop-blur-md transition-all cursor-pointer z-50"
+                    className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/10 hover:bg-[#ffe600] hover:text-black text-white backdrop-blur-md transition-colors cursor-pointer z-50"
                     aria-label="Previous photo"
                   >
                     <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </button>
+                  </motion.button>
 
-                  <button
+                  <motion.button
+                    type="button"
+                    whileHover={{ x: 4, scale: 1.08 }}
+                    whileTap={{ scale: 0.88 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 22 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       const currIdx = displayedProjects.findIndex((p) => p.id === selectedProject.id);
                       const nextIdx = (currIdx + 1) % displayedProjects.length;
                       setSelectedProject(displayedProjects[nextIdx]);
                     }}
-                    className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/10 hover:bg-[#ffe600] hover:text-black text-white backdrop-blur-md transition-all cursor-pointer z-50"
+                    className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/10 hover:bg-[#ffe600] hover:text-black text-white backdrop-blur-md transition-colors cursor-pointer z-50"
                     aria-label="Next photo"
                   >
                     <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </button>
+                  </motion.button>
                 </>
               )}
 
@@ -666,13 +697,17 @@ export default function ProjectClientView({ category }: Props) {
                 className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-3xl p-5 sm:p-8 shadow-2xl"
               >
                 {/* Close Button */}
-                <button
+                <motion.button
+                  type="button"
+                  whileHover={{ rotate: 90, scale: 1.08 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 22 }}
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full bg-zinc-100 text-black hover:bg-zinc-200 transition-colors cursor-pointer z-20"
+                  className="absolute top-5 right-5 p-2 rounded-full bg-zinc-100 text-black hover:bg-[#ffe600] transition-colors cursor-pointer z-20"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
-                </button>
+                </motion.button>
 
                 {/* Full Image Preview */}
                 <div className="w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-100 mb-6">
@@ -699,16 +734,18 @@ export default function ProjectClientView({ category }: Props) {
                     </h3>
                   </div>
 
-                  <a
+                  <MagneticFillButton
+                    variant="dark"
                     href={`https://wa.me/62895371127622?text=Halo%20Kreanata,%20saya%20tertarik%20dengan%20proyek%20${encodeURIComponent(selectedProject.title[language])}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-black text-white hover:bg-[#ffe600] hover:text-black rounded-full px-6 py-3 text-xs sm:text-sm font-semibold tracking-tight transition-colors self-start sm:self-center shrink-0 cursor-pointer"
+                    leftIcon={<MessageCircle className="w-4 h-4" />}
+                    rightArrow="up-right"
+                    wrapperClassName="self-start sm:self-center shrink-0"
+                    className="px-6 py-3 text-xs sm:text-sm"
                   >
-                    <MessageCircle className="w-4 h-4" />
                     {language === 'EN' ? 'Inquire Similar Project' : 'Konsultasi Proyek Serupa'}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  </MagneticFillButton>
                 </div>
 
                 {/* Description */}

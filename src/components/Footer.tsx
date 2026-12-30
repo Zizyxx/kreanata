@@ -1,9 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MessageCircle, Mail, MapPin } from 'lucide-react';
+import { MessageCircle, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
+import {
+  BorderSweepButton,
+  KineticArrow,
+  KineticText,
+  MagneticFillButton,
+} from '@/components/InteractiveButtons';
 
 interface FooterProps {
   zMode?: boolean;
@@ -95,28 +101,26 @@ export default function Footer({ zMode = false }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 lg:gap-4 shrink-0">
-            <a
+            <MagneticFillButton
+              variant="dark"
               href="https://wa.me/62895371127622?text=Halo%20Kreanata,%20saya%20tertarik%20untuk%20konsultasi%20proyek"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2.5 bg-black text-white hover:bg-[#ffe600] hover:text-black transition-all duration-300 rounded-full text-sm font-semibold tracking-tight shadow-md hover:shadow-lg cursor-pointer ${
-                zMode ? 'px-6 py-2.5' : 'px-7 py-3.5'
-              }`}
+              leftIcon={<MessageCircle className="w-4 h-4" />}
+              rightArrow="up-right"
+              className={`text-sm ${zMode ? 'px-6 py-2.5' : 'px-7 py-3.5'}`}
             >
-              <MessageCircle className="w-4 h-4" />
               {t.chatWa}
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </MagneticFillButton>
 
-            <a
+            <BorderSweepButton
+              variant="light"
               href="mailto:halo@kreanata.com?subject=Inquiry%20Project%20Kreanata"
-              className={`inline-flex items-center gap-2 border border-zinc-300 hover:border-black rounded-full text-sm font-semibold text-black transition-colors ${
-                zMode ? 'px-6 py-2.5' : 'px-7 py-3.5'
-              }`}
+              leftIcon={<Mail className="w-4 h-4" />}
+              className={`text-sm ${zMode ? 'px-6 py-2.5' : 'px-7 py-3.5'}`}
             >
-              <Mail className="w-4 h-4" />
               halo@kreanata.com
-            </a>
+            </BorderSweepButton>
           </div>
         </div>
 
@@ -164,38 +168,31 @@ export default function Footer({ zMode = false }: FooterProps) {
               {t.socialsTitle}
             </div>
             <div className="flex flex-wrap gap-3 font-semibold text-zinc-700">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-black transition-colors"
-              >
-                Instagram <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-black transition-colors"
-              >
-                YouTube <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-black transition-colors"
-              >
-                LinkedIn <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-              </a>
-              <a
-                href="https://behance.net"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-black transition-colors"
-              >
-                Behance <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-              </a>
+              {[
+                { label: 'Instagram', href: 'https://instagram.com' },
+                { label: 'YouTube', href: 'https://youtube.com' },
+                { label: 'LinkedIn', href: 'https://linkedin.com' },
+                { label: 'Behance', href: 'https://behance.net' },
+              ].map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={{ scale: 0.94 }}
+                  className="group relative inline-flex items-center gap-1 pb-0.5 hover:text-black transition-colors cursor-pointer"
+                >
+                  <KineticText>{social.label}</KineticText>
+                  <KineticArrow
+                    direction="up-right"
+                    className="w-3.5 h-3.5 text-zinc-400 group-hover:text-black transition-colors"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 bottom-0 h-[1.5px] w-full bg-[#ffe600] origin-left scale-x-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                  />
+                </motion.a>
+              ))}
             </div>
           </div>
         </div>

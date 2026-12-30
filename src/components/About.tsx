@@ -2,10 +2,10 @@
 
 import { useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 import { navigateToSection } from '@/lib/zAxisNavigation';
+import { KineticArrow, KineticText } from '@/components/InteractiveButtons';
 
 function Interactive3DLogo({ zMode = false }: { zMode?: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -106,21 +106,35 @@ export default function About({ zMode = false }: AboutProps) {
           </p>
 
           <div className="mt-8 lg:mt-10 flex items-center">
-            <a
+            <motion.a
               href="#expertise"
+              whileTap={{ scale: 0.96 }}
               onClick={(e) => {
                 e.preventDefault();
                 navigateToSection('#expertise');
               }}
-              className="group inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-black transition-all cursor-pointer"
+              className="group inline-flex items-center gap-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black transition-all cursor-pointer"
             >
-              <span className="w-8 h-8 rounded-full bg-[#ffe600] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                <ArrowUpRight className="w-4 h-4 text-black" />
+              <span className="relative w-9 h-9 rounded-full bg-[#ffe600] flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                {/* Subtle expanding orbit ring */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[#ffe600] opacity-0 scale-100 transition-all duration-500 ease-out group-hover:scale-[1.45] group-hover:opacity-70"
+                />
+                <KineticArrow direction="up-right" className="w-4 h-4 text-black" />
               </span>
-              <span className="border-b border-black pb-0.5 group-hover:border-[#ffe600]">
-                {t.button}
+              <span className="relative pb-1">
+                <KineticText>{t.button}</KineticText>
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 bottom-0 h-[1.5px] w-full bg-black transition-colors duration-300 group-hover:bg-zinc-200"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 bottom-0 h-[2px] w-full bg-[#ffe600] origin-left scale-x-0 transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                />
               </span>
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>

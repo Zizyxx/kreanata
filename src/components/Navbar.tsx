@@ -2,10 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
 import { navigateToSection, type ZSectionId } from '@/lib/zAxisNavigation';
+import {
+  KineticText,
+  MagneticFillButton,
+  SegmentedLanguageToggle,
+} from '@/components/InteractiveButtons';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,6 +59,7 @@ export default function Navbar() {
         <motion.a
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
+          whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           href="#home"
           onClick={(e) => {
@@ -69,7 +75,7 @@ export default function Navbar() {
           />
         </motion.a>
 
-        {/* Center: Desktop Navigation Links with Staggered Entrance */}
+        {/* Center: Desktop Navigation Links with Kinetic Roll & Gliding Active Dot */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-8">
           {t.links.map((link, idx) => {
             const isActive = activeSectionId === link.href.replace(/^#/, '');
@@ -78,6 +84,7 @@ export default function Navbar() {
                 key={`${link.href}-${language}`}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
+                whileTap={{ scale: 0.94 }}
                 transition={{
                   duration: 0.5,
                   delay: idx * 0.04,
@@ -88,104 +95,95 @@ export default function Navbar() {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`relative text-xs lg:text-sm transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`group relative text-xs lg:text-sm transition-colors cursor-pointer flex items-center gap-1.5 py-1 ${
                   isActive
                     ? 'text-black font-semibold'
                     : 'text-zinc-500 font-medium hover:text-black'
                 }`}
               >
                 {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ffe600] ring-1 ring-black/60" />
+                  <motion.span
+                    layoutId="nav-active-dot"
+                    transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                    className="w-1.5 h-1.5 rounded-full bg-[#ffe600] ring-1 ring-black/70 shrink-0"
+                  />
                 )}
-                {link.label}
+                <KineticText>{link.label}</KineticText>
               </motion.a>
             );
           })}
         </nav>
 
-        {/* Right: Language Switcher (EN / ID) + Start Project Pill CTA */}
+        {/* Right: Language Switcher (EN / ID) + Magnetic Start Project Pill CTA */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="hidden md:flex items-center gap-3.5"
         >
-          {/* Minimalist Segmented Language Switcher (EN | ID) */}
-          <div className="flex items-center p-0.5 rounded-full bg-zinc-100 border border-zinc-200/80 text-[11px] font-bold">
-            <button
-              type="button"
-              onClick={() => setLanguage('EN')}
-              aria-label="Switch language to English"
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                language === 'EN'
-                  ? 'bg-black text-[#ffe600] shadow-sm'
-                  : 'text-zinc-500 hover:text-black'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage('ID')}
-              aria-label="Ganti bahasa ke Indonesia"
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                language === 'ID'
-                  ? 'bg-black text-[#ffe600] shadow-sm'
-                  : 'text-zinc-500 hover:text-black'
-              }`}
-            >
-              ID
-            </button>
-          </div>
+          <SegmentedLanguageToggle
+            language={language}
+            setLanguage={setLanguage}
+            layoutId="nav-lang-desktop"
+            size="sm"
+          />
 
-          <a
+          <MagneticFillButton
+            variant="dark"
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('#contact');
             }}
-            className="inline-flex items-center gap-2 bg-black text-white hover:bg-[#ffe600] hover:text-black transition-all duration-300 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold tracking-tight shadow-sm hover:shadow cursor-pointer"
+            rightArrow="right"
+            className="px-5 py-2 text-xs sm:text-sm"
           >
             {t.hire}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          </MagneticFillButton>
         </motion.div>
 
         {/* Mobile menu and mobile language switcher */}
         <div className="flex items-center gap-2 md:hidden">
-          <div className="flex items-center p-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-[10px] font-bold">
-            <button
-              type="button"
-              onClick={() => setLanguage('EN')}
-              className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
-                language === 'EN'
-                  ? 'bg-black text-[#ffe600]'
-                  : 'text-zinc-500'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage('ID')}
-              className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
-                language === 'ID'
-                  ? 'bg-black text-[#ffe600]'
-                  : 'text-zinc-500'
-              }`}
-            >
-              ID
-            </button>
-          </div>
+          <SegmentedLanguageToggle
+            language={language}
+            setLanguage={setLanguage}
+            layoutId="nav-lang-mobile-bar"
+            size="xs"
+          />
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.86 }}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-black rounded-lg focus:outline-none cursor-pointer"
+            className="p-2 text-black rounded-lg focus:outline-none cursor-pointer hover:bg-zinc-100 transition-colors"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileMenuOpen ? (
+                <motion.span
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.18 }}
+                  className="block"
+                >
+                  <X className="w-6 h-6" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: -90, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.18 }}
+                  className="block"
+                >
+                  <Menu className="w-6 h-6" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
         </div>
       </div>
 
@@ -205,43 +203,27 @@ export default function Navbar() {
                 <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
                   {language === 'EN' ? 'Language' : 'Bahasa'}
                 </span>
-                <div className="flex items-center p-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setLanguage('EN')}
-                    className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
-                      language === 'EN'
-                        ? 'bg-black text-[#ffe600]'
-                        : 'text-zinc-500'
-                    }`}
-                  >
-                    English
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLanguage('ID')}
-                    className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
-                      language === 'ID'
-                        ? 'bg-black text-[#ffe600]'
-                        : 'text-zinc-500'
-                    }`}
-                  >
-                    Indonesia
-                  </button>
-                </div>
+                <SegmentedLanguageToggle
+                  language={language}
+                  setLanguage={setLanguage}
+                  layoutId="nav-lang-mobile-drawer"
+                  size="md"
+                  fullLabels
+                />
               </div>
 
               {t.links.map((link) => {
                 const isActive = activeSectionId === link.href.replace(/^#/, '');
                 return (
-                  <a
+                  <motion.a
                     key={`${link.href}-${language}`}
+                    whileTap={{ x: 6, scale: 0.98 }}
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`flex items-center gap-2 text-left text-base py-2.5 transition-colors cursor-pointer ${
+                    className={`group flex items-center gap-2 text-left text-base py-2.5 transition-colors cursor-pointer ${
                       isActive
                         ? 'font-bold text-black'
                         : 'font-semibold text-zinc-700 hover:text-black'
@@ -250,21 +232,26 @@ export default function Navbar() {
                     {isActive && (
                       <span className="w-2 h-2 rounded-full bg-[#ffe600] ring-1 ring-black/60 shrink-0" />
                     )}
-                    {link.label}
-                  </a>
+                    <KineticText>{link.label}</KineticText>
+                  </motion.a>
                 );
               })}
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick('#contact');
-                }}
-                className="mt-2 inline-flex items-center justify-center gap-2 bg-black text-white rounded-full py-3 text-sm font-semibold hover:bg-[#ffe600] hover:text-black transition-colors cursor-pointer"
-              >
-                {t.hire}
-                <ArrowRight className="w-4 h-4" />
-              </a>
+
+              <div className="mt-2">
+                <MagneticFillButton
+                  variant="dark"
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick('#contact');
+                  }}
+                  rightArrow="right"
+                  fullWidth
+                  className="py-3 text-sm"
+                >
+                  {t.hire}
+                </MagneticFillButton>
+              </div>
             </div>
           </motion.div>
         )}

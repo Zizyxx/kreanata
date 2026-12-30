@@ -18,7 +18,7 @@ import {
   AnimatePresence,
   type MotionValue,
 } from 'framer-motion';
-import { ArrowUp, ChevronsDown } from 'lucide-react';
+import { ChevronsDown } from 'lucide-react';
 import GridLines from '@/components/GridLines';
 import SideAccents from '@/components/SideAccents';
 import Navbar from '@/components/Navbar';
@@ -28,6 +28,10 @@ import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
 import Footer from '@/components/Footer';
 import ZAxisBackdrop from '@/components/ZAxisBackdrop';
+import {
+  KineticText,
+  RocketScrollTopButton,
+} from '@/components/InteractiveButtons';
 import {
   Z_SECTION_IDS,
   emitActiveSection,
@@ -253,9 +257,12 @@ function DesktopZAxisCorridor() {
             const isActive = activeIndex === idx;
             const label = navLinks[idx]?.label ?? id;
             return (
-              <button
+              <motion.button
                 key={id}
                 type="button"
+                whileHover={{ x: -3 }}
+                whileTap={{ scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 24 }}
                 onClick={() => scrollToPlane(idx)}
                 aria-label={label}
                 aria-current={isActive ? 'true' : undefined}
@@ -270,14 +277,22 @@ function DesktopZAxisCorridor() {
                 >
                   {String(idx + 1).padStart(2, '0')} · {label}
                 </span>
-                <span
-                  className={`rounded-full transition-all duration-300 ${
-                    isActive
-                      ? 'w-3.5 h-3.5 bg-[#ffe600] ring-2 ring-black'
-                      : 'w-2 h-2 bg-zinc-300 group-hover:bg-black'
-                  }`}
-                />
-              </button>
+                <span className="relative flex items-center justify-center">
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -m-1 rounded-full bg-[#ffe600]/45 animate-ping"
+                    />
+                  )}
+                  <span
+                    className={`relative rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-3.5 h-3.5 bg-[#ffe600] ring-2 ring-black'
+                        : 'w-2 h-2 bg-zinc-300 group-hover:bg-black group-hover:scale-125'
+                    }`}
+                  />
+                </span>
+              </motion.button>
             );
           })}
         </div>
@@ -292,11 +307,19 @@ function DesktopZAxisCorridor() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.35 }}
-            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-zinc-200 text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-600 hover:text-black hover:border-black transition-colors cursor-pointer"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ duration: 0.3 }}
+            className="group fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:inline-flex items-center gap-1.5 isolate overflow-hidden px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-zinc-200 text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-600 hover:text-black hover:border-black transition-colors cursor-pointer"
           >
-            <span>{language === 'EN' ? 'Scroll to dive in' : 'Scroll untuk masuk'}</span>
-            <ChevronsDown className="w-3.5 h-3.5 animate-bounce text-black" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-[#ffe600] transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+            />
+            <KineticText>
+              {language === 'EN' ? 'Scroll to dive in' : 'Scroll untuk masuk'}
+            </KineticText>
+            <ChevronsDown className="w-3.5 h-3.5 animate-bounce text-black relative z-10" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -304,19 +327,11 @@ function DesktopZAxisCorridor() {
       {/* Back to Z · 0000 Button */}
       <AnimatePresence>
         {activeIndex > 0 && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, scale: 0.7, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.7, y: 12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          <RocketScrollTopButton
             onClick={() => scrollToPlane(0)}
-            aria-label="Back to top (Z · 0000)"
+            ariaLabel="Back to top (Z · 0000)"
             title="Z · 0000"
-            className="fixed right-6 bottom-6 z-40 w-11 h-11 rounded-full bg-black text-white hover:bg-[#ffe600] hover:text-black transition-colors duration-300 shadow-lg flex items-center justify-center cursor-pointer border border-zinc-200"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </motion.button>
+          />
         )}
       </AnimatePresence>
 

@@ -118,6 +118,7 @@ interface MagneticFillButtonProps {
   ariaLabel?: string;
   className?: string;
   wrapperClassName?: string;
+  labelClassName?: string;
   leftIcon?: ReactNode;
   rightArrow?: ArrowDirection;
   fullWidth?: boolean;
@@ -135,6 +136,7 @@ export function MagneticFillButton({
   ariaLabel,
   className = '',
   wrapperClassName = '',
+  labelClassName = '',
   leftIcon,
   rightArrow,
   fullWidth = false,
@@ -166,7 +168,7 @@ export function MagneticFillButton({
         </span>
       )}
 
-      <span className="relative z-10 inline-flex items-center">
+      <span className={`relative z-10 items-center ${labelClassName || 'inline-flex'}`}>
         <KineticText>{children}</KineticText>
       </span>
 
@@ -236,6 +238,7 @@ interface BorderSweepButtonProps {
   title?: string;
   ariaLabel?: string;
   className?: string;
+  labelClassName?: string;
   leftIcon?: ReactNode;
   leftArrow?: ArrowDirection;
   rightArrow?: ArrowDirection;
@@ -252,6 +255,7 @@ export function BorderSweepButton({
   title,
   ariaLabel,
   className = '',
+  labelClassName = '',
   leftIcon,
   leftArrow,
   rightArrow,
@@ -287,7 +291,7 @@ export function BorderSweepButton({
         </span>
       )}
 
-      <span className="relative z-10 inline-flex items-center">
+      <span className={`relative z-10 items-center ${labelClassName || 'inline-flex'}`}>
         <KineticText>{children}</KineticText>
       </span>
 

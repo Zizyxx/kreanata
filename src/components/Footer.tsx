@@ -203,7 +203,7 @@ export default function Footer({ zMode = false }: FooterProps) {
             zMode ? 'mt-6 pt-4' : 'mt-16 pt-8'
           }`}
         >
-          <p>© 2025 Kreanata Studio. {t.rights}</p>
+          <p>© 2025–2026 Kreanata Studio. {t.rights}</p>
           <p className="font-medium text-zinc-500">{t.copyrightDesc}</p>
         </div>
       </div>

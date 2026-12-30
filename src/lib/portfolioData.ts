@@ -599,8 +599,8 @@ export const portfolioCategories: Record<string, PortfolioCategory> = {
       ID: 'Platform website performa tinggi dengan teknologi Next.js, animasi interaktif Motion, dan desain UX berorientasi konversi.',
     },
     badge: {
-      EN: 'PILLAR 04 • DIGITAL ARCHIVE',
-      ID: 'PILAR 04 • ARSIP WEBSITE',
+      EN: 'PILLAR 03 • DIGITAL ARCHIVE',
+      ID: 'PILAR 03 • ARSIP WEBSITE',
     },
     overview: {
       EN: 'We engineer websites that blend fluid visual animations with blazing load times. Mobile-responsive, SEO-optimized, and built to transform visitors into long-term clients.',

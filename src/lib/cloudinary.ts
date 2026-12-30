@@ -14,21 +14,23 @@ export async function fetchCloudinaryCategory(folder: 'dokumentasi' | 'photoshoo
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
-  if (!cloudName || !apiKey || !apiSecret) {
+  if (!cloudName || !apiKey || !apiSecret || !/^[a-z0-9_-]+$/i.test(cloudName)) {
     return [];
   }
 
   try {
     const authStr = `${apiKey}:${apiSecret}`;
     const base64Auth = Buffer.from(authStr).toString('base64');
+    const encodedFolder = encodeURIComponent(folder);
 
     // 1. First attempt: Query Cloudinary REST API by asset_folder
     const res = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/resources/by_asset_folder?asset_folder=${folder}&max_results=100`,
+      `https://api.cloudinary.com/v1_1/${cloudName}/resources/by_asset_folder?asset_folder=${encodedFolder}&max_results=100`,
       {
         headers: {
           Authorization: `Basic ${base64Auth}`,
         },
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 60 },
       }
     );
@@ -54,6 +56,7 @@ export async function fetchCloudinaryCategory(folder: 'dokumentasi' | 'photoshoo
           max_results: 100,
           sort_by: [{ created_at: 'desc' }],
         }),
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 60 },
       }
     );
@@ -67,7 +70,10 @@ export async function fetchCloudinaryCategory(folder: 'dokumentasi' | 'photoshoo
 
     return [];
   } catch (error) {
-    console.error(`Failed to fetch Cloudinary ${folder}:`, error);
+    console.error(
+      `Failed to fetch Cloudinary ${folder}:`,
+      error instanceof Error ? error.message : 'Unknown error'
+    );
     return [];
   }
 }
@@ -81,7 +87,9 @@ export async function fetchCloudinaryPhotoshoot(): Promise<PortfolioProject[]> {
 }
 
 function mapCloudinaryResources(resources: CloudinaryResource[], folder: 'dokumentasi' | 'photoshoot'): PortfolioProject[] {
-  return resources.map((r, i) => {
+  return resources
+    .filter((r) => typeof r.secure_url === 'string' && r.secure_url.startsWith('https://res.cloudinary.com/'))
+    .map((r, i) => {
     const w = r.width || (folder === 'photoshoot' ? 3600 : 6000);
     const h = r.height || (folder === 'photoshoot' ? 2400 : 4000);
     const ratio = w / h;

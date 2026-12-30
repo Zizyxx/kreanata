@@ -216,21 +216,30 @@ function DesktopZAxisCorridor() {
     return () => window.removeEventListener('zaxis:navigate', handleNavigate);
   }, [scrollToPlane]);
 
-  // Deep-link hash routing when landing on /#projects or /#contact
+  // Deep-link hash routing when landing on /#projects or /#contact or hash changes
   useEffect(() => {
     emitActiveSection(activeIndexRef.current);
-    const hash = window.location.hash.replace(/^#/, '') as ZSectionId;
-    if (!hash) return;
-    const idx = Z_SECTION_IDS.indexOf(hash);
-    if (idx !== -1) {
-      const raf = requestAnimationFrame(() => {
-        scrollToPlane(idx, true);
+
+    const syncHash = (instant: boolean) => {
+      const hash = window.location.hash.replace(/^#/, '') as ZSectionId;
+      if (!hash) return;
+      const idx = Z_SECTION_IDS.indexOf(hash);
+      if (idx !== -1) {
+        scrollToPlane(idx, instant);
         activeIndexRef.current = idx;
         setActiveIndex(idx);
         emitActiveSection(idx);
-      });
-      return () => cancelAnimationFrame(raf);
-    }
+      }
+    };
+
+    const raf = requestAnimationFrame(() => syncHash(true));
+    const onHashChange = () => syncHash(false);
+    window.addEventListener('hashchange', onHashChange);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, [scrollToPlane]);
 
   return (

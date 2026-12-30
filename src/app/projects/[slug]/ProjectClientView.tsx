@@ -19,6 +19,19 @@ interface Props {
   category: PortfolioCategory;
 }
 
+function getSafeExternalUrl(url?: string): string {
+  if (!url) return '#';
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    // fallback to safe anchor
+  }
+  return '#';
+}
+
 export default function ProjectClientView({ category }: Props) {
   const { language, setLanguage } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
@@ -35,7 +48,10 @@ export default function ProjectClientView({ category }: Props) {
   const closeTheater = useCallback(() => {
     if (iframeRef.current) {
       try {
-        iframeRef.current.contentWindow?.postMessage('{"event":"command","func":"stopVideo","args":""}', '*');
+        iframeRef.current.contentWindow?.postMessage(
+          '{"event":"command","func":"stopVideo","args":""}',
+          'https://www.youtube-nocookie.com'
+        );
       } catch {}
       iframeRef.current.src = 'about:blank';
     }
@@ -100,8 +116,14 @@ export default function ProjectClientView({ category }: Props) {
 
   // Canonical active pillars for cross-navigation
   const canonicalSlugs = ['fotografi', 'videografi', 'website'];
+  const normalizedSlug =
+    category.slug === 'photography'
+      ? 'fotografi'
+      : category.slug === 'videography'
+      ? 'videografi'
+      : category.slug;
   const otherCategories = canonicalSlugs
-    .filter((s) => s !== category.slug && s !== (category.slug === 'photography' ? 'fotografi' : ''))
+    .filter((s) => s !== normalizedSlug)
     .map((s) => portfolioCategories[s]);
 
   return (
@@ -155,9 +177,10 @@ export default function ProjectClientView({ category }: Props) {
               onClick={closeTheater}
               leftArrow="left"
               title={language === 'EN' ? 'Back to Home' : 'Kembali'}
+              labelClassName="hidden md:inline-flex"
               className="text-xs sm:text-sm p-2 sm:px-4 sm:py-2"
             >
-              <span className="hidden md:inline">{language === 'EN' ? 'Back' : 'Kembali'}</span>
+              {language === 'EN' ? 'Back' : 'Kembali'}
             </BorderSweepButton>
 
             {/* CTA Button */}
@@ -168,9 +191,10 @@ export default function ProjectClientView({ category }: Props) {
               rel="noopener noreferrer"
               leftIcon={<MessageCircle className="w-3.5 h-3.5" />}
               title={language === 'EN' ? 'Start Project' : 'Mulai Proyek'}
+              labelClassName="hidden sm:inline-flex"
               className="px-3.5 sm:px-5 py-2 text-xs"
             >
-              <span className="hidden sm:inline">{language === 'EN' ? 'Start Project' : 'Mulai Proyek'}</span>
+              {language === 'EN' ? 'Start Project' : 'Mulai Proyek'}
             </MagneticFillButton>
           </div>
         </div>
@@ -191,7 +215,7 @@ export default function ProjectClientView({ category }: Props) {
               {category.badge[language]}
             </span>
             <span className="text-zinc-400 text-xs hidden sm:inline uppercase tracking-widest font-mono">
-              PILAR {category.number} / 04
+              PILAR {category.number} / 03
             </span>
           </motion.div>
 
@@ -337,6 +361,7 @@ export default function ProjectClientView({ category }: Props) {
                     src={`https://www.youtube-nocookie.com/embed/${activeTheaterVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
                     title={activeTheaterVideo.title[language]}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="w-full h-full border-0"
                   />
@@ -467,7 +492,7 @@ export default function ProjectClientView({ category }: Props) {
                   className="flex flex-col"
                 >
                   <a
-                    href={project.projectUrl || '#'}
+                    href={getSafeExternalUrl(project.projectUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex flex-col gap-3.5 cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"

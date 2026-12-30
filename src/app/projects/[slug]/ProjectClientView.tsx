@@ -205,7 +205,7 @@ export default function ProjectClientView({ category }: Props) {
               className="lg:col-span-8"
             >
               {/* Title strictly "Fotografi" / "Photography" */}
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-black tracking-tight leading-[1.08]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-black tracking-tight leading-[1.08]">
                 {category.title[language]}
               </h1>
               <p className="mt-6 text-base sm:text-xl text-zinc-600 leading-relaxed max-w-2xl">
@@ -396,7 +396,7 @@ export default function ProjectClientView({ category }: Props) {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => setActiveTheaterVideo(project)}
-                  className="flex flex-col gap-3 group cursor-pointer"
+                  className="flex flex-col gap-3 group cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
                 >
                   {/* Frameless 16:9 Video Thumbnail Frame with Play Indicator */}
                   <div className={`relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-900 shadow-sm transition-all duration-300 group-hover:shadow-xl ${
@@ -455,7 +455,7 @@ export default function ProjectClientView({ category }: Props) {
                     href={project.projectUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col gap-3.5 cursor-pointer"
+                    className="group flex flex-col gap-3.5 cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
                   >
                     {/* Frameless Website Preview with Clean Shadow */}
                     <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-zinc-100 shadow-sm group-hover:shadow-xl transition-all duration-500">
@@ -516,7 +516,7 @@ export default function ProjectClientView({ category }: Props) {
                 key={other.slug}
                 href={`/projects/${other.slug}`}
                 onClick={closeTheater}
-                className="group relative border border-zinc-200 hover:border-black rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg bg-zinc-50 hover:bg-white"
+                className="group relative border border-zinc-200 hover:border-black rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5 bg-zinc-50 hover:bg-white"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
@@ -694,7 +694,7 @@ export default function ProjectClientView({ category }: Props) {
                         {selectedProject.year}
                       </span>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-black">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-black">
                       {selectedProject.title[language]}
                     </h3>
                   </div>

@@ -5,10 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
+import { navigateToSection, type ZSectionId } from '@/lib/zAxisNavigation';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<ZSectionId>('home');
   const { language, setLanguage } = useLanguage();
   const t = translations[language].nav;
 
@@ -20,31 +22,20 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleActive = (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: ZSectionId }>).detail;
+      if (detail?.id) {
+        setActiveSectionId(detail.id);
+      }
+    };
+    window.addEventListener('zaxis:active', handleActive);
+    return () => window.removeEventListener('zaxis:active', handleActive);
+  }, []);
+
   const handleNavClick = (href: string) => {
-    // 1. Close mobile menu immediately
     setMobileMenuOpen(false);
-
-    // 2. Handle home (scroll to top)
-    if (href === '#home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const target = document.querySelector(href);
-    if (!target) return;
-
-    // Fixed navbar height offset (approx 76px)
-    const navOffset = 76;
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - navOffset;
-
-    // Timeout ensures touch gesture release and menu collapse
-    // do not abort or conflict with smooth scroll animation on iOS Safari / Chrome
-    setTimeout(() => {
-      window.scrollTo({
-        top: Math.max(0, targetTop),
-        behavior: 'smooth',
-      });
-    }, 60);
+    navigateToSection(href);
   };
 
   return (
@@ -64,10 +55,10 @@ export default function Navbar() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          href="#"
+          href="#home"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            handleNavClick('#home');
           }}
           className="flex items-center gap-2.5 group"
         >
@@ -80,26 +71,36 @@ export default function Navbar() {
 
         {/* Center: Desktop Navigation Links with Staggered Entrance */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-8">
-          {t.links.map((link, idx) => (
-            <motion.a
-              key={`${link.href}-${language}`}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: idx * 0.04,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(link.href);
-              }}
-              className="text-xs lg:text-sm font-medium text-zinc-600 hover:text-black transition-colors cursor-pointer"
-            >
-              {link.label}
-            </motion.a>
-          ))}
+          {t.links.map((link, idx) => {
+            const isActive = activeSectionId === link.href.replace(/^#/, '');
+            return (
+              <motion.a
+                key={`${link.href}-${language}`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.04,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.href);
+                }}
+                className={`relative text-xs lg:text-sm transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  isActive
+                    ? 'text-black font-semibold'
+                    : 'text-zinc-500 font-medium hover:text-black'
+                }`}
+              >
+                {isActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ffe600] ring-1 ring-black/60" />
+                )}
+                {link.label}
+              </motion.a>
+            );
+          })}
         </nav>
 
         {/* Right: Language Switcher (EN / ID) + Start Project Pill CTA */}
@@ -230,19 +231,29 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {t.links.map((link) => (
-                <a
-                  key={`${link.href}-${language}`}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
-                  className="text-left text-base font-semibold text-zinc-800 hover:text-black py-2.5 transition-colors cursor-pointer block"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {t.links.map((link) => {
+                const isActive = activeSectionId === link.href.replace(/^#/, '');
+                return (
+                  <a
+                    key={`${link.href}-${language}`}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(link.href);
+                    }}
+                    className={`flex items-center gap-2 text-left text-base py-2.5 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'font-bold text-black'
+                        : 'font-semibold text-zinc-700 hover:text-black'
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-[#ffe600] ring-1 ring-black/60 shrink-0" />
+                    )}
+                    {link.label}
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
                 onClick={(e) => {

@@ -10,21 +10,36 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent-brand: #ffe600;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-satoshi), system-ui, sans-serif;
+  --font-display: var(--font-clash-display), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #ffffff;
   color: #111111;
+  font-family: var(--font-satoshi), system-ui, sans-serif;
 }
 
 body {
   background-color: #ffffff;
   color: #111111;
+  font-family: var(--font-satoshi), system-ui, sans-serif;
   overflow-x: hidden;
   position: relative;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-clash-display), system-ui, sans-serif;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
 }
 
 /* Custom scrollbar */

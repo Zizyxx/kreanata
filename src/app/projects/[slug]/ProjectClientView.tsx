@@ -135,12 +135,12 @@ export default function ProjectClientView({ category }: Props) {
           <div className="flex items-center gap-3 sm:gap-6">
             <Link href="/" onClick={closeTheater} className="flex items-center group">
               <img
-                src="https://res.cloudinary.com/xidvgvul/image/upload/w_128,c_limit,f_auto,q_auto/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png"
+                src="https://res.cloudinary.com/xidvgvul/image/upload/w_128,c_limit,f_auto,q_auto/v1798691609/Kreanata_IconPlus_Yellow_Transparent.webp"
                 alt="Kreanata"
                 className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-105 sm:hidden"
               />
               <img
-                src="https://res.cloudinary.com/xidvgvul/image/upload/w_480,c_limit,f_auto,q_auto/v1798642616/Kreanata_Lockup_Black_Transparent.png"
+                src="https://res.cloudinary.com/xidvgvul/image/upload/w_480,c_limit,f_auto,q_auto/v1798691610/Kreanata_Lockup_Black_Transparent.webp"
                 alt="Kreanata"
                 className="hidden sm:block h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />

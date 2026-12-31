@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/icon.png', type: 'image/png' },
-      { url: 'https://res.cloudinary.com/xidvgvul/image/upload/w_512,c_limit,f_png/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png' },
+      { url: 'https://res.cloudinary.com/xidvgvul/image/upload/w_512,c_limit,f_png/v1798691609/Kreanata_IconPlus_Yellow_Transparent.webp' },
     ],
     apple: [
       { url: '/apple-icon.png', type: 'image/png' },
-      { url: 'https://res.cloudinary.com/xidvgvul/image/upload/w_180,c_limit,f_png/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png' },
+      { url: 'https://res.cloudinary.com/xidvgvul/image/upload/w_180,c_limit,f_png/v1798691609/Kreanata_IconPlus_Yellow_Transparent.webp' },
     ],
   },
   keywords: [

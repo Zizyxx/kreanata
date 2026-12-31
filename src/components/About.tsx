@@ -60,7 +60,7 @@ function Interactive3DLogo({ zMode = false }: { zMode?: boolean }) {
         className="relative flex items-center justify-center w-full"
       >
         <motion.img
-          src="https://res.cloudinary.com/xidvgvul/image/upload/w_1000,c_limit,f_auto,q_auto/v1798642615/Kreanata_IconPlus_Yellow_Transparent.png"
+          src="https://res.cloudinary.com/xidvgvul/image/upload/w_1000,c_limit,f_auto,q_auto/v1798691609/Kreanata_IconPlus_Yellow_Transparent.webp"
           alt="Kreanata Logo"
           style={{
             transform: 'translateZ(40px)',
